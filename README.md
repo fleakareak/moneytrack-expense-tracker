@@ -2,7 +2,7 @@
 
 A polished, local-first personal finance dashboard for tracking income, expenses, budgets, and spending trends. Everything is stored in the browser with `localStorage` — no accounts, servers, or uploads.
 
-![MoneyTrack dashboard](https://img.shields.io/badge/MoneyTrack-Personal%20Finance-10b981)
+![MoneyTrack dashboard](https://img.shields.io/badge/MoneyTrack-Personal%20Finance-0f3b27)
 
 ## Features
 

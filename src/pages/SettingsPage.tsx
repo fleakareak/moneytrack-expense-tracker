@@ -132,7 +132,7 @@ export default function SettingsPage() {
                               theme.value === 'light' ? 'bg-white' : 'bg-slate-800',
                             )}
                           />
-                          <div className="h-5 w-5 rounded bg-emerald-500" />
+                          <div className="h-5 w-5 rounded bg-emerald-300" />
                         </div>
                         <div className="grid grid-cols-2 gap-1.5">
                           <div
@@ -163,7 +163,7 @@ export default function SettingsPage() {
                       {theme.label}
                     </span>
                     {isActive ? (
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-300 text-emerald-900">
                         <Check size={12} aria-hidden="true" />
                       </span>
                     ) : (

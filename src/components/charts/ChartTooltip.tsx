@@ -53,7 +53,7 @@ export function ChartTooltip({
               <span className="flex items-center gap-1.5 text-muted">
                 <span
                   className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: entry.color ?? entry.payload?.fill ?? '#10b981' }}
+                  style={{ backgroundColor: entry.color ?? entry.payload?.fill ?? '#1f7a4b' }}
                 />
                 <span className="capitalize">{String(entry.name ?? '')}</span>
               </span>

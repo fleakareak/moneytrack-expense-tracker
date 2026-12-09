@@ -63,7 +63,7 @@ export function getCategoryById(categories: Category[], categoryId: string): Cat
       id: categoryId,
       name: 'Uncategorized',
       type: 'expense',
-      color: '#64748b',
+      color: '#829787',
       icon: 'shapes',
     }
   )

@@ -24,14 +24,14 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   return (
     <aside
       className={cn(
-        'fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col bg-navy-900 transition-transform duration-300 ease-out lg:translate-x-0',
+        'fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col bg-forest-900 transition-transform duration-300 ease-out lg:translate-x-0',
         open ? 'translate-x-0' : '-translate-x-full',
       )}
       aria-label="Main navigation"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-emerald-500/[0.09] via-emerald-500/[0.02] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-emerald-300/[0.08] via-sky-500/[0.03] to-transparent"
       />
       <div
         aria-hidden="true"
@@ -40,8 +40,8 @@ export function Sidebar({ open, onClose }: SidebarProps) {
 
       <div className="relative flex h-full flex-col overflow-y-auto px-4 py-5">
         <div className="flex items-center gap-3 px-1">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 shadow-lg shadow-emerald-500/20">
-            <Wallet size={20} className="text-navy-950" strokeWidth={2.4} />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-300 shadow-lg shadow-emerald-300/20">
+            <Wallet size={20} className="text-forest-950" strokeWidth={2.4} />
           </div>
           <div className="min-w-0">
             <p className="text-[15px] leading-tight font-bold tracking-tight text-white">
@@ -89,7 +89,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
                         cn(
                           'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors',
                           isActive
-                            ? 'bg-white/[0.09] text-white shadow-xs'
+                            ? 'bg-emerald-300/[0.13] text-white shadow-xs ring-1 ring-emerald-300/20 ring-inset'
                             : 'text-slate-400 hover:bg-white/[0.05] hover:text-slate-100',
                         )
                       }
@@ -102,14 +102,14 @@ export function Sidebar({ open, onClose }: SidebarProps) {
                             className={cn(
                               'shrink-0 transition-colors',
                               isActive
-                                ? 'text-emerald-400'
+                                ? 'text-emerald-300'
                                 : 'text-slate-500 group-hover:text-slate-300',
                             )}
                             aria-hidden="true"
                           />
                           <span>{item.label}</span>
                           {isActive ? (
-                            <span className="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            <span className="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-300" />
                           ) : null}
                         </>
                       )}
@@ -151,7 +151,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
                       ? 'bg-rose-400'
                       : usage.status === 'warning'
                         ? 'bg-amber-400'
-                        : 'bg-emerald-400',
+                        : 'bg-emerald-300',
                   )}
                   style={{ width: `${Math.min(usage.percentage, 100)}%` }}
                 />
@@ -173,7 +173,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         </Link>
 
         <div className="mt-4 flex items-center gap-2.5 border-t border-white/[0.08] pt-4">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-[10px] font-bold text-white">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-300 to-sky-500 text-[10px] font-bold text-forest-900">
             MT
           </div>
           <div className="min-w-0 flex-1">
@@ -182,7 +182,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             </p>
             <p className="text-[10px] text-slate-500">Stored on this device</p>
           </div>
-          <ShieldCheck size={15} className="shrink-0 text-emerald-400/60" aria-hidden="true" />
+          <ShieldCheck size={15} className="shrink-0 text-emerald-300/60" aria-hidden="true" />
         </div>
       </div>
     </aside>

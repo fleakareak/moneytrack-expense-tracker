@@ -36,7 +36,7 @@ import { formatCurrency, formatPercent } from '@/lib/format'
 import type { BudgetStatus } from '@/types'
 
 const OVERALL_STATUS_STYLES: Record<BudgetStatus, string> = {
-  'on-track': 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300',
+  'on-track': 'border-emerald-300/25 bg-emerald-300/10 text-emerald-300',
   warning: 'border-amber-400/20 bg-amber-400/10 text-amber-300',
   over: 'border-rose-400/20 bg-rose-400/10 text-rose-300',
 }
@@ -48,7 +48,7 @@ const OVERALL_STATUS_LABELS: Record<BudgetStatus, string> = {
 }
 
 const BAR_COLORS: Record<BudgetStatus, string> = {
-  'on-track': 'bg-emerald-400',
+  'on-track': 'bg-emerald-300',
   warning: 'bg-amber-400',
   over: 'bg-rose-400',
 }
@@ -279,10 +279,10 @@ export default function BudgetsPage() {
             </div>
           ) : null}
 
-          <div className="relative overflow-hidden rounded-2xl border border-navy-800 bg-navy-900 p-5 text-white shadow-card sm:p-6">
+          <div className="relative overflow-hidden rounded-2xl border border-forest-700/60 bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 p-5 text-white shadow-card sm:p-6">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"
+              className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-emerald-300/10 blur-3xl"
             />
             <div
               aria-hidden="true"
@@ -310,7 +310,7 @@ export default function BudgetsPage() {
                         ? 'bg-rose-400'
                         : usage.status === 'warning'
                           ? 'bg-amber-400'
-                          : 'bg-emerald-400'
+                          : 'bg-emerald-300'
                     }`}
                   />
                   {OVERALL_STATUS_LABELS[usage.status]}

@@ -12,9 +12,9 @@ interface ProgressBarProps {
 }
 
 const BAR_COLORS: Record<BudgetStatus | 'neutral', string> = {
-  'on-track': 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  over: 'bg-rose-500',
+  'on-track': 'bg-emerald-500 dark:bg-emerald-300',
+  warning: 'bg-amber-500 dark:bg-amber-400',
+  over: 'bg-rose-500 dark:bg-rose-400',
   neutral: 'bg-slate-400 dark:bg-slate-500',
 }
 
@@ -52,7 +52,7 @@ export function ProgressBar({
         className={cn(
           'h-full rounded-full transition-[width] duration-500 ease-out',
           status === 'over' && showOverflow
-            ? 'bg-gradient-to-r from-rose-500 to-rose-400'
+            ? 'bg-gradient-to-r from-rose-500 to-rose-400 dark:from-rose-400 dark:to-rose-300'
             : BAR_COLORS[status],
         )}
         style={{ width: `${width}%` }}

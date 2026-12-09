@@ -50,7 +50,7 @@ export function CategoryDonutChart({
       mapped.push({
         name: 'Other categories',
         value: restTotal,
-        color: '#94a3b8',
+        color: '#829787',
         percentage: totalSpent > 0 ? (restTotal / totalSpent) * 100 : 0,
       })
     }

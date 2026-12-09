@@ -128,16 +128,16 @@ export function IncomeExpenseChart({
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium text-muted">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-300" />
           Income
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-rose-500" />
+          <span className="h-2 w-2 rounded-full bg-rose-600 dark:bg-rose-300" />
           Expenses
         </span>
         {showNetLine ? (
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-3 rounded-full bg-sky-500" />
+            <span className="h-0.5 w-3 rounded-full bg-sky-600 dark:bg-sky-300" />
             Net savings
           </span>
         ) : null}

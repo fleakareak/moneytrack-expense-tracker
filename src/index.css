@@ -4,32 +4,32 @@
 
 :root {
   color-scheme: light;
-  --app-page: #f4f6fb;
+  --app-page: #f7f9f7;
   --app-surface: #ffffff;
-  --app-surface-muted: #f8fafc;
-  --app-surface-hover: #f1f5f9;
-  --app-content: #0f172a;
-  --app-muted: #64748b;
-  --app-line: #e6eaf1;
-  --app-line-strong: #d8dfe9;
-  --app-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 28px -18px rgb(15 23 42 / 0.18);
-  --app-shadow-lg: 0 24px 60px -24px rgb(15 23 42 / 0.28);
-  --app-grid: #e9eef5;
+  --app-surface-muted: #f0f5f0;
+  --app-surface-hover: #e6efe7;
+  --app-content: #0f3b27;
+  --app-muted: #5f7265;
+  --app-line: #e0e9e0;
+  --app-line-strong: #ccdacc;
+  --app-shadow: 0 1px 2px rgb(15 59 39 / 0.04), 0 10px 28px -18px rgb(15 59 39 / 0.18);
+  --app-shadow-lg: 0 24px 60px -24px rgb(15 59 39 / 0.24);
+  --app-grid: #e3ece3;
 }
 
 .dark {
   color-scheme: dark;
-  --app-page: #070c16;
-  --app-surface: #0d1524;
-  --app-surface-muted: #111c2e;
-  --app-surface-hover: #162238;
-  --app-content: #e8eef9;
-  --app-muted: #93a3ba;
-  --app-line: #1c2940;
-  --app-line-strong: #2a3a54;
-  --app-shadow: 0 1px 2px rgb(0 0 0 / 0.24), 0 14px 32px -20px rgb(0 0 0 / 0.7);
-  --app-shadow-lg: 0 28px 70px -24px rgb(0 0 0 / 0.8);
-  --app-grid: #1b2940;
+  --app-page: #06110b;
+  --app-surface: #0b1d13;
+  --app-surface-muted: #102519;
+  --app-surface-hover: #163122;
+  --app-content: #ecf8ef;
+  --app-muted: #94aa9c;
+  --app-line: #1c3526;
+  --app-line-strong: #2a4b35;
+  --app-shadow: 0 1px 2px rgb(0 0 0 / 0.28), 0 14px 32px -20px rgb(0 0 0 / 0.72);
+  --app-shadow-lg: 0 28px 70px -24px rgb(0 0 0 / 0.82);
+  --app-grid: #1d3928;
 }
 
 @theme inline {
@@ -42,12 +42,108 @@
   --color-muted: var(--app-muted);
   --color-line: var(--app-line);
   --color-line-strong: var(--app-line-strong);
-  --color-navy-950: #060b15;
-  --color-navy-900: #0b1220;
-  --color-navy-800: #111b2e;
-  --color-navy-700: #1a2740;
-  --color-navy-600: #283a57;
-  --color-navy-500: #445c80;
+  /*
+   * Brand palette: remap the utility color families used across the app onto
+   * MoneyTrack's forest, lime, mint, olive, and clay system. Lime is #92ff5f,
+   * forest is #0f3b27, mint is #bff2f0, and olive is #667036.
+   */
+  --color-forest-950: #06110b;
+  --color-forest-900: #0f3b27;
+  --color-forest-800: #154730;
+  --color-forest-700: #1d573c;
+  --color-forest-600: #276b4b;
+  --color-forest-500: #3a8660;
+  --color-emerald-50: #f1fbf4;
+  --color-emerald-100: #cff1d2;
+  --color-emerald-200: #c2f0cf;
+  --color-emerald-300: #92ff5f;
+  --color-emerald-400: #6fea55;
+  --color-emerald-500: #2f955e;
+  --color-emerald-600: #1f7a4b;
+  --color-emerald-700: #17613c;
+  --color-emerald-800: #124d30;
+  --color-emerald-900: #0f3b27;
+  --color-emerald-950: #082317;
+  --color-rose-50: #fdf3f0;
+  --color-rose-100: #fbe7e2;
+  --color-rose-200: #f4cec4;
+  --color-rose-300: #eaa99b;
+  --color-rose-400: #de8171;
+  --color-rose-500: #ce6353;
+  --color-rose-600: #b44c40;
+  --color-rose-700: #963d34;
+  --color-rose-800: #7c342e;
+  --color-rose-900: #672e2a;
+  --color-rose-950: #3a1815;
+  --color-amber-50: #faf8ec;
+  --color-amber-100: #f4f0d3;
+  --color-amber-200: #e9e2a8;
+  --color-amber-300: #d7cc74;
+  --color-amber-400: #bdad48;
+  --color-amber-500: #a29132;
+  --color-amber-600: #857627;
+  --color-amber-700: #6a5e23;
+  --color-amber-800: #574e22;
+  --color-amber-900: #494120;
+  --color-amber-950: #292412;
+  --color-sky-50: #f0fcfb;
+  --color-sky-100: #dffaf7;
+  --color-sky-200: #bff2f0;
+  --color-sky-300: #93e7e2;
+  --color-sky-400: #66d6d0;
+  --color-sky-500: #2fb4ad;
+  --color-sky-600: #208f89;
+  --color-sky-700: #1b726d;
+  --color-sky-800: #195b58;
+  --color-sky-900: #164a47;
+  --color-sky-950: #0a2928;
+  --color-violet-50: #f7f8ee;
+  --color-violet-100: #eff1da;
+  --color-violet-200: #e0e4b5;
+  --color-violet-300: #cbd185;
+  --color-violet-400: #adb558;
+  --color-violet-500: #8d9740;
+  --color-violet-600: #667036;
+  --color-violet-700: #565e2f;
+  --color-violet-800: #464c2a;
+  --color-violet-900: #3b4026;
+  --color-violet-950: #202313;
+  --color-slate-50: #f5f8f5;
+  --color-slate-100: #ecf1ec;
+  --color-slate-200: #dde7de;
+  --color-slate-300: #c5d4c7;
+  --color-slate-400: #a1b4a5;
+  --color-slate-500: #829787;
+  --color-slate-600: #667a6c;
+  --color-slate-700: #516257;
+  --color-slate-800: #3b4a41;
+  --color-slate-900: #26332c;
+  --color-slate-950: #101a14;
+  --color-blue-50: #f0fcfb;
+  --color-blue-100: #dffaf7;
+  --color-blue-200: #bff2f0;
+  --color-blue-300: #93e7e2;
+  --color-blue-400: #66d6d0;
+  --color-blue-500: #2fb4ad;
+  --color-blue-600: #208f89;
+  --color-blue-700: #1b726d;
+  --color-blue-800: #195b58;
+  --color-blue-900: #164a47;
+  --color-blue-950: #0a2928;
+  --color-pink-50: #fdf3f0;
+  --color-pink-100: #fbe7e2;
+  --color-pink-200: #f4cec4;
+  --color-pink-300: #eaa99b;
+  --color-pink-400: #de8171;
+  --color-pink-500: #ce6353;
+  --color-pink-600: #b44c40;
+  --color-pink-700: #963d34;
+  --color-pink-800: #7c342e;
+  --color-pink-900: #672e2a;
+  --color-pink-950: #3a1815;
+  --color-teal-500: #2fb4ad;
+  --color-teal-600: #208f89;
+  --color-teal-700: #1b726d;
   --shadow-card: var(--app-shadow);
   --shadow-card-lg: var(--app-shadow-lg);
   --animate-fade-in: fade-in 0.2s ease-out;
@@ -128,7 +224,8 @@
   }
 
   ::selection {
-    background: rgb(16 185 129 / 0.22);
+    background: rgb(146 255 95 / 0.35);
+    color: #0f3b27;
   }
 
   input[type='date']::-webkit-calendar-picker-indicator {
@@ -151,14 +248,14 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: #c5d4c7;
     border: 3px solid transparent;
     border-radius: 9999px;
     background-clip: content-box;
   }
 
   .dark ::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: #3b4a41;
     border: 3px solid transparent;
     border-radius: 9999px;
     background-clip: content-box;

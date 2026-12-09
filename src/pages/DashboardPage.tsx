@@ -204,7 +204,7 @@ export default function DashboardPage() {
                 })}{' '}
                 out
               </span>
-              <span className="text-slate-500">all time</span>
+              <span className="text-slate-400">all time</span>
             </div>
           }
         />

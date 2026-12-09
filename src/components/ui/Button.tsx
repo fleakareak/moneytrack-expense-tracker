@@ -23,7 +23,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20 hover:bg-emerald-700 active:bg-emerald-800 focus-visible:outline-emerald-600',
+    'bg-emerald-300 text-emerald-900 shadow-sm shadow-emerald-300/30 hover:bg-emerald-200 active:bg-emerald-400 focus-visible:outline-emerald-500',
   secondary:
     'border border-line-strong bg-surface text-content shadow-xs hover:bg-surface-muted active:bg-surface-hover focus-visible:outline-slate-400',
   ghost:
@@ -32,7 +32,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
     'bg-rose-600 text-white shadow-sm shadow-rose-600/20 hover:bg-rose-700 active:bg-rose-800 focus-visible:outline-rose-600',
   'danger-ghost':
     'text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 focus-visible:outline-rose-500',
-  navy: 'bg-navy-900 text-white hover:bg-navy-800 focus-visible:outline-navy-700 dark:bg-white dark:text-navy-900 dark:hover:bg-slate-200',
+  navy: 'bg-forest-900 text-white hover:bg-forest-800 focus-visible:outline-forest-700 dark:bg-white dark:text-forest-900 dark:hover:bg-slate-200',
 }
 
 const SIZES: Record<ButtonSize, string> = {

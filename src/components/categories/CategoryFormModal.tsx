@@ -17,8 +17,8 @@ interface CategoryFormModalProps {
 }
 
 const TYPE_DEFAULT_COLORS: Record<TransactionType, string> = {
-  expense: '#f97316',
-  income: '#10b981',
+  expense: '#667036',
+  income: '#2f955e',
 }
 
 export function CategoryFormModal({

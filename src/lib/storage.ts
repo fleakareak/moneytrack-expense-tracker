@@ -53,6 +53,10 @@ function isBudget(value: unknown): value is Budget {
   )
 }
 
+const DEFAULT_CATEGORY_STYLES = new Map(
+  DEFAULT_CATEGORIES.map((category) => [category.id, category]),
+)
+
 function normalizeState(raw: unknown): FinanceState | null {
   if (!isRecord(raw)) return null
 
@@ -60,7 +64,13 @@ function normalizeState(raw: unknown): FinanceState | null {
     ? raw.transactions.filter(isTransaction)
     : []
   const categories = Array.isArray(raw.categories)
-    ? raw.categories.filter(isCategory)
+    ? raw.categories.filter(isCategory).map((category) => {
+        const preset = DEFAULT_CATEGORY_STYLES.get(category.id)
+        // Keep built-in category colors in sync with the current theme palette.
+        return preset
+          ? { ...category, color: preset.color, icon: preset.icon }
+          : category
+      })
     : DEFAULT_CATEGORIES
   const budgets = Array.isArray(raw.budgets)
     ? raw.budgets
