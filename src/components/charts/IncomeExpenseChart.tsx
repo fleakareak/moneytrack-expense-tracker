@@ -1,9 +1,8 @@
-import { ChartNoAxesColumn } from 'lucide-react'
+import { ChartLine } from 'lucide-react'
 import {
-  Bar,
   CartesianGrid,
-  ComposedChart,
   Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -35,7 +34,7 @@ export function IncomeExpenseChart({
     return (
       <div className="flex items-center justify-center" style={{ height }}>
         <EmptyState
-          icon={ChartNoAxesColumn}
+          icon={ChartLine}
           title="No activity in this period"
           description="Add a transaction and your income and spending trends will appear here."
           compact
@@ -51,21 +50,10 @@ export function IncomeExpenseChart({
     <div>
       <div style={{ width: '100%', height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart
+          <LineChart
             data={data}
-            margin={{ top: 8, right: 4, left: 0, bottom: 0 }}
-            barGap={5}
+            margin={{ top: 8, right: 10, left: 0, bottom: 0 }}
           >
-            <defs>
-              <linearGradient id="incomeBar" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={theme.income} stopOpacity={0.95} />
-                <stop offset="100%" stopColor={theme.income} stopOpacity={0.65} />
-              </linearGradient>
-              <linearGradient id="expenseBar" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={theme.expense} stopOpacity={0.92} />
-                <stop offset="100%" stopColor={theme.expense} stopOpacity={0.55} />
-              </linearGradient>
-            </defs>
             <CartesianGrid
               strokeDasharray="3 4"
               vertical={false}
@@ -87,7 +75,12 @@ export function IncomeExpenseChart({
               tickFormatter={(value: number) => formatCompactCurrency(value, currency)}
             />
             <Tooltip
-              cursor={{ fill: theme.grid, fillOpacity: 0.45 }}
+              cursor={{
+                stroke: theme.axis,
+                strokeOpacity: 0.35,
+                strokeWidth: 1,
+                strokeDasharray: '3 3',
+              }}
               content={
                 <ChartTooltip
                   currency={currency}
@@ -95,20 +88,34 @@ export function IncomeExpenseChart({
                 />
               }
             />
-            <Bar
+            <Line
+              type="monotone"
               dataKey="income"
               name="Income"
-              fill="url(#incomeBar)"
-              radius={[5, 5, 2, 2]}
-              maxBarSize={30}
+              stroke={theme.income}
+              strokeWidth={2.25}
+              dot={{
+                r: 3,
+                fill: theme.tooltipBg,
+                stroke: theme.income,
+                strokeWidth: 2,
+              }}
+              activeDot={{ r: 5, strokeWidth: 2, stroke: theme.tooltipBg }}
               isAnimationActive={false}
             />
-            <Bar
+            <Line
+              type="monotone"
               dataKey="expenses"
               name="Expenses"
-              fill="url(#expenseBar)"
-              radius={[5, 5, 2, 2]}
-              maxBarSize={30}
+              stroke={theme.expense}
+              strokeWidth={2.25}
+              dot={{
+                r: 3,
+                fill: theme.tooltipBg,
+                stroke: theme.expense,
+                strokeWidth: 2,
+              }}
+              activeDot={{ r: 5, strokeWidth: 2, stroke: theme.tooltipBg }}
               isAnimationActive={false}
             />
             {showNetLine ? (
@@ -118,12 +125,13 @@ export function IncomeExpenseChart({
                 name="Net"
                 stroke={theme.net}
                 strokeWidth={2}
-                dot={{ r: 2.5, fill: theme.net, strokeWidth: 0 }}
+                strokeDasharray="5 4"
+                dot={false}
                 activeDot={{ r: 4.5, strokeWidth: 2, stroke: theme.tooltipBg }}
                 isAnimationActive={false}
               />
             ) : null}
-          </ComposedChart>
+          </LineChart>
         </ResponsiveContainer>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium text-muted">
@@ -137,7 +145,7 @@ export function IncomeExpenseChart({
         </span>
         {showNetLine ? (
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-3 rounded-full bg-sky-600 dark:bg-sky-300" />
+            <span className="w-3 border-t-2 border-dashed border-sky-600 dark:border-sky-300" />
             Net savings
           </span>
         ) : null}

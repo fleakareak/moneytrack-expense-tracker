@@ -2,7 +2,7 @@ import {
   ArrowDownLeft,
   ArrowRight,
   ArrowUpRight,
-  BarChart3,
+  ChartLine,
   Plus,
   Sparkles,
   Target,
@@ -138,7 +138,7 @@ export default function DashboardPage() {
               text: 'Give each month and category a limit, then watch your progress.',
             },
             {
-              icon: BarChart3,
+              icon: ChartLine,
               title: 'See the full picture',
               text: 'Explore trends, category breakdowns, and monthly reports.',
             },

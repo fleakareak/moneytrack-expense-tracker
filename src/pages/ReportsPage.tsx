@@ -1,8 +1,8 @@
 import {
   ArrowDownLeft,
   ArrowUpRight,
-  BarChart3,
   CalendarCheck,
+  ChartLine,
   ChevronLeft,
   ChevronRight,
   Percent,
@@ -138,7 +138,7 @@ export default function ReportsPage() {
   const noCategoryData =
     categorySpending.length === 0 ? (
       <EmptyState
-        icon={BarChart3}
+        icon={ChartLine}
         title="No expenses to analyze"
         description={
           periodTotals.income > 0
@@ -153,7 +153,7 @@ export default function ReportsPage() {
     return (
       <div className="card">
         <EmptyState
-          icon={BarChart3}
+          icon={ChartLine}
           title="No data to report yet"
           description="Your monthly summaries, income comparisons, and category analysis will appear once you start tracking transactions."
           action={
@@ -237,7 +237,7 @@ export default function ReportsPage() {
       {periodTransactions.length === 0 ? (
         <div className="card">
           <EmptyState
-            icon={BarChart3}
+            icon={ChartLine}
             title={`No activity in ${periodLabel}`}
             description="There are no transactions in this reporting period. Add a record or jump back to the current period."
             action={
