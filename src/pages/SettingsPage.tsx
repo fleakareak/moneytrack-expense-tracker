@@ -229,7 +229,7 @@ export default function SettingsPage() {
         <section className="card p-5 sm:p-6 lg:col-span-2">
           <SectionHeader
             title="Data & privacy"
-            subtitle="MoneyTrack keeps your records in this browser using local storage."
+            subtitle="Everything you add stays in this browser — no account or uploads."
           />
 
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -237,7 +237,7 @@ export default function SettingsPage() {
               { label: 'Transactions', value: formatNumber(transactions.length) },
               { label: 'Categories', value: formatNumber(categories.length) },
               { label: 'Budgets', value: formatNumber(budgets.length) },
-              { label: 'Custom tags', value: formatNumber(customCategoryCount) },
+              { label: 'Custom categories', value: formatNumber(customCategoryCount) },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -310,11 +310,11 @@ export default function SettingsPage() {
             <Trash2 size={19} aria-hidden="true" />
           </div>
           <h2 className="mt-3 text-base font-semibold tracking-tight text-content">
-            Danger zone
+            Start over
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-muted">
-            Permanently remove every transaction, category limit, and monthly budget.
-            Your theme and currency preferences are kept.
+            Permanently delete every transaction, budget, and custom category. Your theme
+            and currency preferences stay.
           </p>
           <Button
             variant="danger"

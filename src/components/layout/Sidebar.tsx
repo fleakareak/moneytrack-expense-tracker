@@ -48,7 +48,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
               MoneyTrack
             </p>
             <p className="mt-0.5 text-[9px] font-semibold tracking-[0.2em] text-slate-500 uppercase">
-              Expense Tracker
+              Personal finance
             </p>
           </div>
           <button

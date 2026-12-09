@@ -200,7 +200,8 @@ export default function BudgetsPage() {
           ) : null}
           {budget ? (
             <Button
-              variant="secondary"
+              variant="danger-ghost"
+              size="sm"
               icon={Trash2}
               onClick={() => setIsDeleteOpen(true)}
             >
@@ -323,44 +324,17 @@ export default function BudgetsPage() {
                   style={{ width: `${Math.min(usage.percentage, 100)}%` }}
                 />
               </div>
-              <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-slate-400">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                 <span>{formatPercent(usage.percentage, 1)} of budget used</span>
-                <span>
-                  {usage.status === 'over'
-                    ? '100%+ consumed'
-                    : `${formatPercent(Math.max(0, 100 - usage.percentage), 0)} remaining`}
+                <span
+                  className={
+                    usage.remaining < 0 ? 'font-semibold text-rose-300' : 'text-emerald-300'
+                  }
+                >
+                  {usage.remaining < 0
+                    ? `${formatCurrency(Math.abs(usage.remaining), settings.currency)} over budget`
+                    : `${formatCurrency(usage.remaining, settings.currency)} left`}
                 </span>
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-4 border-t border-white/10 pt-4 sm:grid-cols-3">
-                <div>
-                  <p className="text-[10px] font-medium tracking-wide text-slate-500 uppercase">
-                    Total budget
-                  </p>
-                  <p className="mt-1 text-[13px] font-semibold break-words tabular-nums">
-                    {formatCurrency(usage.totalLimit, settings.currency)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] font-medium tracking-wide text-slate-500 uppercase">
-                    Spent
-                  </p>
-                  <p className="mt-1 text-[13px] font-semibold break-words tabular-nums">
-                    {formatCurrency(usage.totalSpent, settings.currency)}
-                  </p>
-                </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <p className="text-[10px] font-medium tracking-wide text-slate-500 uppercase">
-                    {usage.remaining >= 0 ? 'Remaining' : 'Over by'}
-                  </p>
-                  <p
-                    className={`mt-1 text-[13px] font-semibold break-words tabular-nums ${
-                      usage.remaining < 0 ? 'text-rose-300' : 'text-emerald-300'
-                    }`}
-                  >
-                    {formatCurrency(Math.abs(usage.remaining), settings.currency)}
-                  </p>
-                </div>
               </div>
               <p className="mt-4 text-[11px] text-slate-500">
                 {isCurrentMonth
@@ -386,7 +360,7 @@ export default function BudgetsPage() {
               title="Category limits"
               subtitle={`${usage.categories.length} of ${
                 categories.filter((category) => category.type === 'expense').length
-              } expense categories tracked`}
+              } expense categories have a limit`}
               action={
                 <Button
                   variant="ghost"

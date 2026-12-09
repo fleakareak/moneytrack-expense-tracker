@@ -1,10 +1,10 @@
 import {
   ArrowLeftRight,
-  BarChart3,
+  ChartLine,
   LayoutDashboard,
   Settings,
   Tags,
-  Wallet,
+  Target,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -22,53 +22,53 @@ export interface NavGroup {
 
 export const NAV_GROUPS: NavGroup[] = [
   {
-    label: 'Overview',
+    label: 'Track',
     items: [
       {
         label: 'Dashboard',
         path: '/',
         icon: LayoutDashboard,
-        description: 'A clear view of your money, budgets, and recent activity.',
+        description: 'Your money at a glance.',
       },
       {
         label: 'Transactions',
         path: '/transactions',
         icon: ArrowLeftRight,
-        description: 'Search, filter, and manage every income and expense.',
+        description: 'Find and manage every income and expense.',
       },
     ],
   },
   {
-    label: 'Planning',
+    label: 'Plan',
     items: [
       {
         label: 'Budgets',
         path: '/budgets',
-        icon: Wallet,
-        description: 'Set monthly limits and keep your spending on track.',
+        icon: Target,
+        description: 'Set monthly limits and see what is left to spend.',
       },
       {
         label: 'Reports',
         path: '/reports',
-        icon: BarChart3,
-        description: 'Explore the trends behind your income and spending.',
+        icon: ChartLine,
+        description: 'Understand your income, spending, and savings.',
       },
     ],
   },
   {
-    label: 'Manage',
+    label: 'Organize',
     items: [
       {
         label: 'Categories',
         path: '/categories',
         icon: Tags,
-        description: 'Organize income and expenses with categories that fit your life.',
+        description: 'Group your income and expenses in a way that makes sense.',
       },
       {
         label: 'Settings',
         path: '/settings',
         icon: Settings,
-        description: 'Personalize MoneyTrack and manage your local data.',
+        description: 'Choose your preferences and manage your data.',
       },
     ],
   },

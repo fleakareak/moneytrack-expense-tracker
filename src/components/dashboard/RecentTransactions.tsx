@@ -33,7 +33,7 @@ export function RecentTransactions({
     <div className="card flex h-full flex-col p-5 sm:p-6">
       <SectionHeader
         title="Recent transactions"
-        subtitle="Your latest money movements"
+        subtitle="Latest activity"
         action={
           <Link
             to="/transactions"

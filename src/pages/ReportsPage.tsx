@@ -5,6 +5,7 @@ import {
   ChartLine,
   ChevronLeft,
   ChevronRight,
+  Lightbulb,
   Percent,
   PiggyBank,
   Plus,
@@ -24,6 +25,7 @@ import { TrendBadge } from '@/components/ui/TrendBadge'
 import { useFinance } from '@/hooks/useFinance'
 import { useToast } from '@/hooks/useToast'
 import { useUI } from '@/hooks/useUI'
+import { cn } from '@/lib/cn'
 import {
   currentMonthKey,
   formatMonth,
@@ -107,6 +109,28 @@ export default function ReportsPage() {
         : undefined
 
   const topCategory = categorySpending[0]
+  const isDeficit = periodTotals.balance < 0
+  const summaryText =
+    periodTotals.income > 0
+      ? isDeficit
+        ? `You spent ${formatCurrency(
+            Math.abs(periodTotals.balance),
+            settings.currency,
+          )} more than you earned in ${periodLabel}.`
+        : `You earned ${formatCurrency(
+            periodTotals.income,
+            settings.currency,
+          )} and spent ${formatCurrency(
+            periodTotals.expenses,
+            settings.currency,
+          )} in ${periodLabel}, keeping ${formatCurrency(
+            periodTotals.balance,
+            settings.currency,
+          )} — a ${formatPercent(savingsRate, 0)} savings rate.`
+      : `No income was recorded in ${periodLabel}. Expenses totaled ${formatCurrency(
+          periodTotals.expenses,
+          settings.currency,
+        )}.`
   const cashflowBadge =
     periodTotals.balance > 0
       ? { tone: 'green' as const, label: 'Surplus' }
@@ -260,6 +284,37 @@ export default function ReportsPage() {
         </div>
       ) : (
         <>
+          <div
+            className={cn(
+              'flex items-start gap-3 rounded-xl border px-4 py-3',
+              isDeficit
+                ? 'border-rose-200 bg-rose-50/70 dark:border-rose-500/20 dark:bg-rose-500/[0.06]'
+                : 'border-sky-200 bg-sky-50/70 dark:border-sky-500/20 dark:bg-sky-500/[0.06]',
+            )}
+          >
+            <span
+              className={cn(
+                'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
+                isDeficit
+                  ? 'bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400'
+                  : 'bg-sky-100 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400',
+              )}
+            >
+              <Lightbulb size={15} aria-hidden="true" />
+            </span>
+            <p
+              className={cn(
+                'text-xs leading-relaxed sm:text-[13px]',
+                isDeficit
+                  ? 'text-rose-900 dark:text-rose-200'
+                  : 'text-sky-900 dark:text-sky-200',
+              )}
+            >
+              <span className="font-semibold">In short: </span>
+              {summaryText}
+            </p>
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
               label="Total income"
@@ -356,50 +411,44 @@ export default function ReportsPage() {
             </div>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-5">
-            <div className="card p-5 sm:p-6 lg:col-span-2">
-              <SectionHeader
-                title="Spending by category"
-                subtitle={periodLabel}
-              />
-              <div className="mt-4">
-                <CategoryDonutChart
-                  data={categorySpending}
-                  currency={settings.currency}
-                  height={215}
-                  maxSlices={6}
-                  showLegend={false}
-                  centerLabel="Total spent"
-                />
-              </div>
-              {topCategory ? (
-                <p className="mt-3 rounded-lg bg-surface-muted px-3 py-2.5 text-[11px] leading-relaxed text-muted">
-                  <span className="font-semibold text-content">
-                    {topCategory.category.name}
-                  </span>{' '}
-                  is your largest expense category at{' '}
-                  <span className="font-semibold text-content">
-                    {formatPercent(topCategory.percentage, 1)}
-                  </span>{' '}
-                  of spending.
-                </p>
-              ) : null}
-            </div>
+          <div className="card p-5 sm:p-6">
+            <SectionHeader
+              title="Where your money went"
+              subtitle={
+                categorySpending.length > 0
+                  ? `${categorySpending.length} categor${
+                      categorySpending.length === 1 ? 'y' : 'ies'
+                    } · ${periodLabel}`
+                  : `No spending in ${periodLabel}`
+              }
+            />
+            {noCategoryData}
+            {categorySpending.length > 0 ? (
+              <div className="mt-4 grid gap-6 lg:grid-cols-5 lg:items-start">
+                <div className="lg:col-span-2">
+                  <CategoryDonutChart
+                    data={categorySpending}
+                    currency={settings.currency}
+                    height={215}
+                    maxSlices={6}
+                    showLegend={false}
+                    centerLabel="Total spent"
+                  />
+                  {topCategory ? (
+                    <p className="mt-3 rounded-lg bg-surface-muted px-3 py-2.5 text-[11px] leading-relaxed text-muted">
+                      <span className="font-semibold text-content">
+                        {topCategory.category.name}
+                      </span>{' '}
+                      is your biggest category at{' '}
+                      <span className="font-semibold text-content">
+                        {formatPercent(topCategory.percentage, 1)}
+                      </span>{' '}
+                      of spending.
+                    </p>
+                  ) : null}
+                </div>
 
-            <div className="card p-5 sm:p-6 lg:col-span-3">
-              <SectionHeader
-                title="Category analysis"
-                subtitle={
-                  categorySpending.length > 0
-                    ? `${categorySpending.length} categor${
-                        categorySpending.length === 1 ? 'y' : 'ies'
-                      } with spending · ${periodLabel}`
-                    : 'No spending in this period'
-                }
-              />
-              {noCategoryData}
-              {categorySpending.length > 0 ? (
-                <ul className="mt-4 max-h-[330px] space-y-3.5 overflow-y-auto pr-1">
+                <ul className="space-y-3.5 lg:col-span-3 lg:max-h-[330px] lg:overflow-y-auto lg:pr-1">
                   {categorySpending.map((item) => (
                     <li key={item.category.id}>
                       <div className="flex items-center gap-2.5">
@@ -431,8 +480,8 @@ export default function ReportsPage() {
                     </li>
                   ))}
                 </ul>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
           </div>
 
           <div className="card overflow-hidden">

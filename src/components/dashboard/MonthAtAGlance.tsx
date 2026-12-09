@@ -69,7 +69,7 @@ export function MonthAtAGlance({
 
   return (
     <div className="card p-5 sm:p-6">
-      <SectionHeader title="This month at a glance" subtitle={monthLabel} />
+      <SectionHeader title="This month in numbers" subtitle={monthLabel} />
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon

@@ -124,6 +124,11 @@ export default function CategoriesPage() {
         </Button>
       </div>
 
+      <p className="mb-4 rounded-xl border border-line bg-surface-muted/50 px-3.5 py-2.5 text-[11px] leading-relaxed text-muted">
+        Default categories are always available. Custom categories can be deleted once no
+        transactions use them.
+      </p>
+
       {visibleCategories.length === 0 ? (
         <div className="card">
           <EmptyState
@@ -222,8 +227,7 @@ export default function CategoriesPage() {
       )}
 
       <p className="mt-5 rounded-xl border border-dashed border-line-strong bg-surface-muted/40 px-4 py-3 text-center text-[11px] leading-relaxed text-muted">
-        Default categories are always available and cannot be removed. Custom categories
-        can be deleted once they have no transactions.
+        Tip: use clear, everyday names so transactions are easy to recognize later.
       </p>
 
       <CategoryFormModal

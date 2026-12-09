@@ -27,7 +27,7 @@ export function BudgetSnapshot({
   return (
     <div className="card p-5 sm:p-6">
       <SectionHeader
-        title="Budget snapshot"
+        title="Monthly budget"
         subtitle={monthLabel}
         action={
           <Link

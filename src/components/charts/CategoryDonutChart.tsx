@@ -117,7 +117,7 @@ export function CategoryDonutChart({
             {formatCurrency(total, currency, { compact: true })}
           </span>
           <span className="mt-0.5 text-[10px] text-muted">
-            {slices.length} categor{slices.length === 1 ? 'y' : 'ies'}
+            {data.length} categor{data.length === 1 ? 'y' : 'ies'}
           </span>
         </div>
       </div>

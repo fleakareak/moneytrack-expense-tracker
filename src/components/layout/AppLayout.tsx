@@ -33,6 +33,13 @@ export function AppLayout() {
 
   return (
     <div className="min-h-screen bg-page">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-content focus:shadow-card-lg focus:outline-2 focus:outline-offset-2 focus:outline-emerald-500"
+      >
+        Skip to main content
+      </a>
+
       <Sidebar open={isNavigationOpen} onClose={() => setIsNavigationOpen(false)} />
 
       {isNavigationOpen ? (
@@ -47,7 +54,7 @@ export function AppLayout() {
       <div className="flex min-h-screen flex-col lg:pl-[272px]">
         <Topbar onOpenNavigation={() => setIsNavigationOpen(true)} />
 
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             <Suspense fallback={<PageSkeleton />}>
               <Outlet />

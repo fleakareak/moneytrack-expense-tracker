@@ -173,21 +173,19 @@ export default function TransactionsPage() {
           <div>
             <h2 className="section-title">Transaction history</h2>
             <p className="section-subtitle">
-              {filteredTransactions.length} of {transactions.length} transaction
-              {transactions.length === 1 ? '' : 's'}
               {hasActiveFilters
-                ? ` ${filteredTransactions.length === 1 ? 'matches' : 'match'} your filters`
-                : ''}
+                ? `${filteredTransactions.length} of ${transactions.length} transactions match your filters`
+                : `${transactions.length} transaction${transactions.length === 1 ? '' : 's'}`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
               <ArrowDownLeft size={12} aria-hidden="true" />
-              {formatCurrency(filteredTotals.income, settings.currency)}
+              Income {formatCurrency(filteredTotals.income, settings.currency)}
             </span>
             <span className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
               <ArrowUpRight size={12} aria-hidden="true" />
-              {formatCurrency(filteredTotals.expenses, settings.currency)}
+              Expenses {formatCurrency(filteredTotals.expenses, settings.currency)}
             </span>
           </div>
         </div>

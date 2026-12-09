@@ -125,29 +125,42 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 flex items-center justify-between gap-3">
+          <h3 className="text-sm font-semibold text-content">Three simple steps</h3>
+          <span className="text-[11px] text-muted">About a minute to set up</span>
+        </div>
+
+        <div className="mt-3 grid gap-4 sm:grid-cols-3">
           {[
             {
+              step: '1',
               icon: Wallet,
-              title: 'Track every transaction',
-              text: 'Log income and expenses with categories, dates, and notes.',
+              title: 'Add your transactions',
+              text: 'Log what comes in and what goes out.',
             },
             {
+              step: '2',
               icon: Target,
-              title: 'Set smarter budgets',
-              text: 'Give each month and category a limit, then watch your progress.',
+              title: 'Set a monthly budget',
+              text: 'Choose a limit and let progress update automatically.',
             },
             {
+              step: '3',
               icon: ChartLine,
-              title: 'See the full picture',
-              text: 'Explore trends, category breakdowns, and monthly reports.',
+              title: 'Review your reports',
+              text: 'See where your money went and adjust as you go.',
             },
           ].map((feature) => {
             const Icon = feature.icon
             return (
               <div key={feature.title} className="card p-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
-                  <Icon size={19} aria-hidden="true" />
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
+                    <Icon size={19} aria-hidden="true" />
+                  </div>
+                  <span className="text-[10px] font-semibold tracking-wide text-muted uppercase">
+                    Step {feature.step}
+                  </span>
                 </div>
                 <h3 className="mt-3.5 text-sm font-semibold text-content">
                   {feature.title}
@@ -176,7 +189,7 @@ export default function DashboardPage() {
             to="/settings"
             className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-sky-700 transition hover:bg-sky-100 dark:text-sky-300 dark:hover:bg-sky-500/10"
           >
-            Manage data
+            Manage sample data
             <ArrowRight size={13} aria-hidden="true" />
           </Link>
         </div>
@@ -244,7 +257,7 @@ export default function DashboardPage() {
         />
 
         <StatCard
-          label="Remaining budget"
+          label="Budget left"
           value={
             budgetUsage
               ? formatCurrency(budgetUsage.remaining, settings.currency)
@@ -312,7 +325,7 @@ export default function DashboardPage() {
         </div>
 
         <div className="card p-5 sm:p-6">
-          <SectionHeader title="Spending breakdown" subtitle={monthLabel} />
+          <SectionHeader title="Where your money went" subtitle={monthLabel} />
           <div className="mt-4">
             <CategoryDonutChart
               data={categorySpending}
